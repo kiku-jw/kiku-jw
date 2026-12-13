@@ -1,9 +1,11 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kikuai-still.jpg">
-    <source type="image/avif" srcset="./assets/kikuai-projects.avif">
-    <img src="./assets/kikuai-projects.webp" alt="Apps and tools by Nick at KikuAI — Say More!, FitKiku, Page Media Downloader, ClipStash and Kyuva" width="100%">
-  </picture>
+  <a href="https://youtu.be/uTSpxhf38k8" title="Watch the KikuAI showreel on YouTube">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kikuai-still.jpg">
+      <source type="image/avif" srcset="./assets/kikuai-projects.avif">
+      <img src="./assets/kikuai-projects.webp" alt="Watch on YouTube: Apps and tools by Nick at KikuAI — Say More!, FitKiku, Page Media Downloader, ClipStash and Kyuva" width="100%">
+    </picture>
+  </a>
 </p>
 
 <h1 align="center">Nick / KikuAI</h1>
