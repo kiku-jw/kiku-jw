@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="./assets/000564f9-49f0-43b3-8ac6-bd97fad05423.png" alt="KikuAI visual header" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kikuai-still.jpg">
+    <img src="./assets/kikuai-projects.webp" alt="Apps and tools by Nick at KikuAI — Say More!, FitKiku, Page Media Downloader, ClipStash and Kyuva" width="100%">
+  </picture>
 </p>
 
 <h1 align="center">Nick / KikuAI</h1>
