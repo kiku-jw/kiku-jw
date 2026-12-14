@@ -1,0 +1,49 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+case "${1:-preview}" in
+  preview|render|banner|audio) mode=${1:-preview} ;;
+  *) echo "Usage: ./reel [preview|render|banner|audio]" >&2; exit 2 ;;
+esac
+
+mkdir -p build/tex
+if [[ "$mode" == banner ]]; then
+  input="build/KikuAI.mp4"
+  if [[ ! -s "$input" ]]; then echo "Run ./reel render first." >&2; exit 1; fi
+  resize='scale=880:396:flags=lanczos:out_color_matrix=bt601,format=yuv420p'
+  ffmpeg -v error -y -i "$input" -an -vf "$resize" -c:v libsvtav1 -preset 10 -crf 26 -g 120 \
+    -svtav1-params 'lp=3:fast-decode=1' -colorspace smpte170m -color_primaries bt709 \
+    -color_trc bt709 -loop 0 build/kikuai-projects.avif
+  ffmpeg -v error -y -i "$input" -an -vf "select='not(mod(n,3))',setpts=N/(20*TB),$resize" \
+    -r 20 -c:v libwebp -quality 68 -compression_level 3 -loop 0 build/kikuai-projects.webp
+  ffmpeg -v error -y -i "$input" -frames:v 1 -q:v 2 build/kikuai-still.jpg
+  echo "Banner files are in build/. Profile assets were left untouched."
+  exit 0
+fi
+
+if [[ ! -x .venv/bin/python ]]; then uv venv --python 3.12 .venv; fi
+py=.venv/bin/python
+uv pip install --quiet --python "$py" -r requirements.txt
+if [[ "$mode" == audio ]]; then
+  "$py" src/score.py
+  echo "build/soundtrack.wav"
+  exit 0
+fi
+/usr/bin/clang++ -std=c++17 -O3 -fobjc-arc -shared src/render.mm -framework Metal \
+  -framework Foundation -framework MetalPerformanceShaders -o build/engine.dylib
+"$py" src/paint.py
+if [[ "$mode" == preview ]]; then
+  W=880 SS=3 "$py" src/film.py preview
+  echo "build/preview.jpg"
+  exit 0
+fi
+
+"$py" src/score.py
+W=1920 SS=3 "$py" src/film.py video 60 build/picture.mp4
+gain=$("$py" -c 'import json; print(float(json.load(open("project.json"))["audio"]["gain_db"]))')
+ffmpeg -loglevel error -y -i build/picture.mp4 -i build/soundtrack.wav \
+  -map 0:v -map 1:a -af "volume=${gain}dB" -c:v copy -c:a aac -b:a 256k \
+  -movflags +faststart build/KikuAI.mp4
+"$py" src/timeline.py build/KikuAI.mp4
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration \
+  -of compact build/KikuAI.mp4

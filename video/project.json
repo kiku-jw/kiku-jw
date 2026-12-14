@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "title": "KikuAI",
+    "subtitle": "Apps & tools by Nick",
+    "palette": ["191833", "5f63ab", "90dafa"]
+  },
+  "scenes": [
+    {
+      "id": "say-more",
+      "weight": 5,
+      "title": "Say More!",
+      "title_size": 168,
+      "platform": "iPhone",
+      "subtitle": "Conversation cards for friends.",
+      "palette": ["87311f", "ff632e", "ffad56"],
+      "card_heading": "SAY MORE!",
+      "question": ["What always", "makes you", "laugh?"]
+    },
+    {
+      "id": "fitkiku",
+      "weight": 5,
+      "title": "FitKiku",
+      "title_size": 181,
+      "platform": "iPhone",
+      "subtitle": "Share steps and sleep with AI.",
+      "palette": ["00524d", "12cfb2", "72f8ff"],
+      "metrics": [["8,240", "steps"], ["7h 42m", "sleep"]]
+    },
+    {
+      "id": "downloader",
+      "weight": 5,
+      "title": "Page Media\nDownloader",
+      "title_size": 139,
+      "platform": "Chrome",
+      "subtitle": "Save media from web pages.",
+      "palette": ["163d97", "326eff", "46c6ff"],
+      "gallery": "Gallery"
+    },
+    {
+      "id": "clipstash",
+      "weight": 5,
+      "title": "ClipStash",
+      "title_size": 168,
+      "platform": "macOS",
+      "subtitle": "Find and reuse copied items.",
+      "palette": ["411379", "963eff", "f09bff"],
+      "items": ["hello.world", "kikuai.dev", "Sunset.png"]
+    },
+    {
+      "id": "kyuva",
+      "weight": 5,
+      "title": "Kyuva",
+      "title_size": 183,
+      "platform": "macOS",
+      "subtitle": "Read your script near the camera.",
+      "palette": ["262065", "5453db", "acd3ff"],
+      "script": ["Look into the lens.", "Tell your story.", "Keep going."]
+    }
+  ],
+  "audio": { "music": 1.0, "drums": 1.0, "effects": 1.0, "gain_db": -3.0 }
+}
