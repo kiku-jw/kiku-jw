@@ -3,3 +3,5 @@ opencv-python-headless==5.1.0.95
 pillow==13.0.0
 skia-python==144.1
 opentimelineio==0.18.1
+scipy==1.18.1
+soundfile==0.14.0

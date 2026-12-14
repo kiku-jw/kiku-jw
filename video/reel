@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 case "${1:-preview}" in
-  preview|render|banner|audio) mode=${1:-preview} ;;
-  *) echo "Usage: ./reel [preview|render|banner|audio]" >&2; exit 2 ;;
+  preview|render|banner|audio|remix) mode=${1:-preview} ;;
+  *) echo "Usage: ./reel [preview|render|banner|audio|remix]" >&2; exit 2 ;;
 esac
 
 mkdir -p build/tex
@@ -24,25 +24,38 @@ fi
 if [[ ! -x .venv/bin/python ]]; then uv venv --python 3.12 .venv; fi
 py=.venv/bin/python
 uv pip install --quiet --python "$py" -r requirements.txt
-if [[ "$mode" == audio ]]; then
-  "$py" src/score.py
-  echo "build/soundtrack.wav"
-  exit 0
+if [[ "$mode" == preview || "$mode" == render ]]; then
+  /usr/bin/clang++ -std=c++17 -O3 -fobjc-arc -shared src/render.mm -framework Metal \
+    -framework Foundation -framework MetalPerformanceShaders -o build/engine.dylib
+  "$py" src/paint.py
+  if [[ "$mode" == preview ]]; then
+    W=880 SS=3 "$py" src/film.py preview
+    echo "build/preview.jpg"
+    exit 0
+  fi
+  W=1920 SS=3 "$py" src/film.py video 60 build/picture.mp4
 fi
-/usr/bin/clang++ -std=c++17 -O3 -fobjc-arc -shared src/render.mm -framework Metal \
-  -framework Foundation -framework MetalPerformanceShaders -o build/engine.dylib
-"$py" src/paint.py
-if [[ "$mode" == preview ]]; then
-  W=880 SS=3 "$py" src/film.py preview
-  echo "build/preview.jpg"
+
+(
+  cd build
+  mkdir -p Tracks
+  ../.venv/bin/python ../src/score.py
+  ../.venv/bin/python ../src/mix.py
+  for track in print/*.wav master-44100.wav; do
+    out="Tracks/$(basename "$track")"
+    if [[ "$track" == master-44100.wav ]]; then out=soundtrack.wav; fi
+    ffmpeg -v error -y -i "$track" -af 'aresample=48000:filter_size=64:cutoff=0.97' -c:a pcm_s24le "$out"
+  done
+)
+if [[ "$mode" == audio ]]; then
+  echo "build/soundtrack.wav and build/Tracks/"
   exit 0
 fi
 
-"$py" src/score.py
-W=1920 SS=3 "$py" src/film.py video 60 build/picture.mp4
-gain=$("$py" -c 'import json; print(float(json.load(open("project.json"))["audio"]["gain_db"]))')
-ffmpeg -loglevel error -y -i build/picture.mp4 -i build/soundtrack.wav \
-  -map 0:v -map 1:a -af "volume=${gain}dB" -c:v copy -c:a aac -b:a 256k \
+picture=build/picture.mp4
+if [[ "$mode" == remix ]]; then picture=KikuAI.mp4; fi
+ffmpeg -loglevel error -y -i "$picture" -i build/soundtrack.wav \
+  -map 0:v:0 -map 1:a:0 -map_metadata -1 -c:v copy -c:a aac -b:a 320k \
   -movflags +faststart build/KikuAI.mp4
 "$py" src/timeline.py build/KikuAI.mp4
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration \

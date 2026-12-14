@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://youtu.be/uTSpxhf38k8" title="Watch the KikuAI showreel on YouTube">
+  <a href="https://youtu.be/FV_Dt9OSA6o" title="Watch the KikuAI showreel on YouTube">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kikuai-still.jpg">
       <source type="image/avif" srcset="./assets/kikuai-projects.avif">

@@ -1,4 +1,4 @@
-"""The timeline is 32 beats long at 128 BPM. Keep bookends fixed for the loop."""
+"""The animation uses 32 units at 128 BPM. Five units equal one bar of the score."""
 
 import json
 import math
@@ -9,7 +9,9 @@ FPS = 60
 SECONDS = 15
 BEATS = 32
 IDS = ("say-more", "fitkiku", "downloader", "clipstash", "kyuva")
-PROJECT = json.loads(Path("project.json").read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = json.loads((ROOT / "project.json").read_text(encoding="utf-8"))
+TRACKS = ("Drums", "Bass", "Guitar", "Piano", "Foley")
 BRAND = PROJECT["brand"]
 SCENES = PROJECT["scenes"]
 BY_ID = {s["id"]: s for s in SCENES}
@@ -27,10 +29,13 @@ require(
 )
 for item in [BRAND, *SCENES]:
     require(
-        len(item["palette"]) == 3 and all(re.fullmatch("[0-9A-Fa-f]{6}", c) for c in item["palette"]),
+        len(item["palette"]) == 3
+        and all(re.fullmatch("[0-9A-Fa-f]{6}", c) for c in item["palette"]),
         "each palette needs three six-digit hex colors",
     )
-    require(item["title"].strip() and item["subtitle"].strip(), "titles and subtitles cannot be empty")
+    require(
+        item["title"].strip() and item["subtitle"].strip(), "titles and subtitles cannot be empty"
+    )
 for item in SCENES:
     require(math.isfinite(item["weight"]) and item["weight"] > 0, "weights must be positive")
     require(
@@ -70,13 +75,16 @@ def locate(b):
             return IDS.index(name), (b - start) * (5 / duration)
 
 
-def effect_beat(original):
+def effect_time(seconds):
     """Attach the sound cues to the project that moves with them."""
-    if not 3 <= original < 28:
-        return original
-    idx = int((original - 3) // 5)
+    unit = SECONDS / BEATS
+    original = seconds / unit
+    # The card fan starts just before the picture cuts to Say More!
+    if not 2.95 <= original < 28:
+        return seconds
+    idx = max(0, int((original - 3) // 5))
     start, duration = SPANS[IDS[idx]]
-    return start + (original - 3 - 5 * idx) * (duration / 5)
+    return (start + (original - 3 - 5 * idx) * (duration / 5)) * unit
 
 
 def cuts():

@@ -57,5 +57,5 @@
       "script": ["Look into the lens.", "Tell your story.", "Keep going."]
     }
   ],
-  "audio": { "music": 1.0, "drums": 1.0, "effects": 1.0, "gain_db": -3.0 }
+  "audio": { "music": 1.0, "drums": 1.0, "effects": 1.0, "gain_db": 0.0 }
 }
