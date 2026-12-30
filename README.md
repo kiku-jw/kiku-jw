@@ -19,20 +19,40 @@
 
 [Visit PaperRally](https://paperrally.com/)
 
-## Apps I continue to support
+## Featured apps
 
-- **[Say More!](https://apps.apple.com/app/id6803824561)**: conversation cards for friends and groups.
-- **[PrintTuck](https://apps.apple.com/app/id6848077309)**: plan photo and paper print layouts.
+| App | What it does | Platforms | Links |
+| --- | --- | --- | --- |
+| **Say More! Conversation Cards** | Conversation card game for friends and family | iPhone | [Website](https://kikuai.dev/dostavay/en/) · [App Store](https://apps.apple.com/us/app/say-more-conversation-cards/id6803824561) |
+| **PrintTuck – Photo Print Sizes** | Size and arrange photos for printing | iPhone · iPad · Mac | [Website](https://kikuai.dev/printtuck/) · [App Store](https://apps.apple.com/us/app/printtuck-photo-print-sizes/id6848077309) |
 
-## Other work
+## More published apps
 
-- **[FitKiku](https://apps.apple.com/app/id6801516904)**: share your steps and sleep with your AI assistant.
-- **[Page Media Downloader](https://chromewebstore.google.com/detail/page-media-downloader/gipfohoiellkikkpbhhafjodamlfikod)**: save images and directly available media from web pages.
-- **[ClipStash](https://github.com/kiku-jw/ClipStash)**: find and reuse text and images you copied on your Mac.
-- **[Kyuva](https://github.com/kiku-jw/kyuva)**: read your script near the camera while recording or presenting on your Mac.
+| App | What it does | Platforms | Links |
+| --- | --- | --- | --- |
+| **Pipette — Color Picker** | Pick colors and check contrast | Mac · iPhone | [Website](https://kikuai.dev/pipette/) · [App Store](https://apps.apple.com/us/app/pipette-color-picker/id6806787053) |
+| **ClipStash Pro** | Search clipboard history and export clips | Mac | [Website](https://kikuai.dev/apps/clipstash/) · [App Store](https://apps.apple.com/us/app/clipstash-pro/id6756281955?mt=12) |
+| **Kyuva: Teleprompter** | Read scripts near the camera | Mac | [Website](https://kikuai.dev/apps/kyuva/) · [App Store](https://apps.apple.com/us/app/kyuva-teleprompter/id6804827338?mt=12) |
+| **FramePair Audit** | Check exported Live Photo pairs | Mac | [Website](https://kikuai.dev/apps/framepair-audit/) · [App Store](https://apps.apple.com/us/app/framepair-audit/id6836381823?mt=12) |
+| **ClefInk (CodaCarry on the App Store)** | Transfer rehearsal markings between sheet music editions | Mac | [Website](https://kikuai.dev/apps/codacarry/) · [App Store](https://apps.apple.com/us/app/codacarry/id6836381597?mt=12) |
+| **ZipInk PDF: Reader & Forms** | Read, fill and organize PDF forms | iPhone · iPad | [Website](https://kikuai.dev/zipink-pdf/) · [App Store](https://apps.apple.com/us/app/zipink-pdf-reader-forms/id6851388712) |
+| **Polya – Infinite Canvas** | Draw and connect ideas on a canvas | iPad | [Website](https://kikuai.dev/polya/) · [App Store](https://apps.apple.com/us/app/polya-infinite-canvas/id6849983491) |
+| **Pairloom: Couples Planner** | Plan time together | iPhone | [Website](https://kikuai.dev/apps/pairloom/) · [App Store](https://apps.apple.com/us/app/pairloom-couples-planner/id6840339281) |
+| **CalFlash: Food Diary** | Keep a food diary and track nutrition | iPhone | [Website](https://kikuai.dev/apps/calflash/) · [App Store](https://apps.apple.com/us/app/calflash-food-diary/id6823234671) |
+| **DryVisit Ledger** | Record moisture readings and create reports | iPhone | [Website](https://kikuai.dev/apps/dryvisit-ledger/) · [App Store](https://apps.apple.com/us/app/dryvisit-ledger/id6836386168) |
+| **FitKiku** | Share approved Apple Health steps and sleep with AI | iPhone | [Website](https://kikuai.dev/fitkiku/) · [App Store](https://apps.apple.com/us/app/fitkiku/id6801516904) |
+| **Hourleaf: Ministry Hours** | Log service time and prepare monthly reports | iPhone · Apple Watch | [Website](https://kikuai.dev/hourleaf/) · [App Store](https://apps.apple.com/us/app/hourleaf-ministry-hours/id6801032003) |
 
-- **MealKiku**: a food and calorie diary (prototype).
-- **Pairloom**: an app for couples (earlier project).
+[All Apple apps](https://apps.apple.com/us/developer/mykyta-dudnichenko/id6801032005) · [App demos and support](https://kikuai.dev/apps/)
+
+## Browser extensions
+
+- **[Page Media Downloader](https://chromewebstore.google.com/detail/page-media-downloader/gipfohoiellkikkpbhhafjodamlfikod)**: save photos and direct media available on a page.
+- **[StudyNav — Unofficial Study Tools](https://chromewebstore.google.com/detail/studynav-%E2%80%94-unofficial-stu/bjgaghgbmghohpahonodejobgflpcbai)**: local study aids for public JW.org pages.
+
+## Other projects
+
+[Explore KikuAI tools, demos and earlier projects](https://kikuai.dev/tools/).
 
 <details>
   <summary>Earlier KikuAI app and tool showreel</summary>
