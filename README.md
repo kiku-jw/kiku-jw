@@ -1,14 +1,5 @@
-<p align="center">
-  <a href="https://youtu.be/FV_Dt9OSA6o" title="Watch the KikuAI showreel on YouTube">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kikuai-still.jpg">
-      <source type="image/avif" srcset="./assets/kikuai-projects.avif">
-      <img src="./assets/kikuai-projects.webp" alt="Watch on YouTube: Apps and tools by Nick at KikuAI — Say More!, FitKiku, Page Media Downloader, ClipStash and Kyuva" width="100%">
-    </picture>
-  </a>
-</p>
-
 <h1 align="center">Nick / KikuAI</h1>
+<p align="center">Independent game and app developer. Currently building PaperRally.</p>
 
 <!-- author-links:start -->
 <p align="center">
@@ -22,18 +13,39 @@
 </p>
 <!-- author-links:end -->
 
-## Apps & tools
+## Main project: PaperRally
+
+**[PaperRally](https://paperrally.com/)** is a racing game with paper cars. Race, customize your cars, and turn them into real paper models you can print and assemble. I'm working toward mobile and storefront releases, and making short animated stories in the game's own scene editor.
+
+[Visit PaperRally](https://paperrally.com/)
+
+## Apps I continue to support
 
 - **[Say More!](https://apps.apple.com/app/id6803824561)**: conversation cards for friends and groups.
+- **[PrintTuck](https://apps.apple.com/app/id6848077309)**: plan photo and paper print layouts.
+
+## Other work
+
 - **[FitKiku](https://apps.apple.com/app/id6801516904)**: share your steps and sleep with your AI assistant.
 - **[Page Media Downloader](https://chromewebstore.google.com/detail/page-media-downloader/gipfohoiellkikkpbhhafjodamlfikod)**: save images and directly available media from web pages.
 - **[ClipStash](https://github.com/kiku-jw/ClipStash)**: find and reuse text and images you copied on your Mac.
 - **[Kyuva](https://github.com/kiku-jw/kyuva)**: read your script near the camera while recording or presenting on your Mac.
 
-## In development
+<details>
+  <summary>Earlier KikuAI app and tool showreel</summary>
 
-- **MealKiku**: a food and calorie diary.
-- **Pairloom**: an app for couples.
+<p align="center">
+  <a href="https://youtu.be/FV_Dt9OSA6o" title="Watch the KikuAI showreel on YouTube">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kikuai-still.jpg">
+      <source type="image/avif" srcset="./assets/kikuai-projects.avif">
+      <img src="./assets/kikuai-projects.webp" alt="Watch on YouTube: Apps and tools by Nick at KikuAI — Say More!, FitKiku, Page Media Downloader, ClipStash and Kyuva" width="100%">
+    </picture>
+  </a>
+</p>
+
+
+</details>
 
 <details>
   <summary>License</summary>
