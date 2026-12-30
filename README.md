@@ -31,6 +31,9 @@
 - **[ClipStash](https://github.com/kiku-jw/ClipStash)**: find and reuse text and images you copied on your Mac.
 - **[Kyuva](https://github.com/kiku-jw/kyuva)**: read your script near the camera while recording or presenting on your Mac.
 
+- **MealKiku**: a food and calorie diary (prototype).
+- **Pairloom**: an app for couples (earlier project).
+
 <details>
   <summary>Earlier KikuAI app and tool showreel</summary>
 
